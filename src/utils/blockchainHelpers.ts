@@ -4,7 +4,7 @@ import VotingContractABI from "../../artifacts/contracts/Voting.sol/Voting.json"
 
 // const CONTRACT_ADDRESS = process.env.CONTRACT_ADDRESS!;
 // const CONTRACT_ADDRESS = import.meta.env.CONTRACT_ADDRESS!;
-const CONTRACT_ADDRESS = "0xd45f92B893F26792Ed2a1cF02D425C97e415efEe";
+const CONTRACT_ADDRESS = "0x61de2797b56e54Ecc63f75840D0020b39932461f";
 const SEPOLIA_CHAIN_ID = 11155111n;
 const SEPOLIA_CHAIN_ID_HEX = "0xaa36a7";
 

@@ -1,7 +1,7 @@
 import artifact from "../../artifacts/contracts/Voting.sol/Voting.json";
 import { BrowserProvider, Contract } from "ethers";
 
-const CONTRACT_ADDRESS = "0xd45f92B893F26792Ed2a1cF02D425C97e415efEe"; 
+const CONTRACT_ADDRESS = "0x61de2797b56e54Ecc63f75840D0020b39932461f"; 
 
 export async function getCandidates() {
   const provider = new BrowserProvider(window.ethereum);

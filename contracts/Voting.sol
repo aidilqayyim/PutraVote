@@ -42,7 +42,7 @@ contract Voting {
             Candidate({
                 id: 2,
                 name: "Nur Dayana",
-                party: "Pemanis",
+                party: "PEMANIS",
                 imageURL: "/nurdayana.png",
                 slogan: "Undilah Dayana",
                 platform: platform2,
