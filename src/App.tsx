@@ -18,24 +18,18 @@ const App = () => {
       <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-7xl flex-col px-4 py-4 sm:px-6 lg:px-8 lg:py-6">
         <header className="slim-bar flex items-center justify-between gap-4 rounded-[22px] px-4 py-3 sm:px-5">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-blue-200 bg-white text-blue-600 shadow-[0_0_20px_rgba(37,99,235,0.08)]">
-              <ShieldCheck className="h-6 w-6" />
+            <div className="flex h-20 w-20 items-center justify-center rounded-2xl border border-blue-200 bg-white text-blue-600 shadow-[0_0_20px_rgba(37,99,235,0.08)]">
+              <ShieldCheck className="h-10 w-10 " />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-lg font-semibold tracking-tight text-white sm:text-xl">PutraVote</h1>
-                <span className="h-2 w-2 rounded-full bg-blue-500" />
-                <span className="h-2 w-2 rounded-full bg-yellow-400" />
-                <span className="h-2 w-2 rounded-full bg-red-500" />
+                <h1 className="text-[24px] font-bold tracking-tight text-white sm:text-[60px]">PutraVote</h1>
               </div>
-              <p className="text-xs text-white">Wilayah Persekutuan</p>
+              <p className="text-xl text-white">Wilayah Persekutuan Putrajaya</p>
             </div>
           </div>
 
           <div className="hidden items-center gap-2 sm:flex">
-            <span className="h-2.5 w-2.5 rounded-full bg-blue-500" />
-            <span className="h-2.5 w-2.5 rounded-full bg-yellow-400" />
-            <span className="h-2.5 w-2.5 rounded-full bg-red-500" />
           </div>
         </header>
 
