@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Vote, Zap, Users } from "lucide-react";
 import {
   getCandidates,
@@ -20,7 +20,6 @@ const VotingPanel = () => {
   const [candidates, setCandidates] = useState<Candidate[]>([]);
   const [voteCount, setVoteCount] = useState<number[]>([]);
   const [selectedCandidate, setSelectedCandidate] = useState<number | null>(null);
-  const [userAddress, setUserAddress] = useState<string | null>(null);
   const [hasUserVoted, setHasUserVoted] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
@@ -36,7 +35,6 @@ const VotingPanel = () => {
         if (!window.ethereum) throw new Error("MetaMask not detected");
         const accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
         const address = accounts[0];
-        setUserAddress(address);
 
         // Fetch candidates
         const candidatesFromChain = await getCandidates();
@@ -123,7 +121,6 @@ const VotingPanel = () => {
 
       <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
         {candidates.map((candidate) => {
-          const candidateVotes = voteCount[candidate.id] || 0;
           return (
             <div
               key={candidate.id}

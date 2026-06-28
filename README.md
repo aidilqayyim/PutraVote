@@ -78,7 +78,24 @@ npx hardhat compile
 npx hardhat run scripts/deploy.js --network sepolia
 ```
 
-Copy the deployed contract address and paste it in CONTRACT_ADDRESS
+Copy the deployed contract address from terminal output and paste it into `src/utils/blockchainHelpers.ts` as `CONTRACT_ADDRESS`.
+
+Important:
+- Do **not** use your MetaMask wallet address for `CONTRACT_ADDRESS`.
+- `CONTRACT_ADDRESS` must be the deployed smart contract address printed by the deploy script.
+
+### 4.1 Create Your Own Candidates
+
+Edit candidate data in `contracts/Voting.sol` inside `constructor()` where `candidates.push(...)` is called.
+
+After editing candidates, redeploy again so the new data is written on-chain:
+
+```bash
+npx hardhat compile
+npx hardhat run scripts/deploy.js --network sepolia
+```
+
+Then update `CONTRACT_ADDRESS` in `src/utils/blockchainHelpers.ts` with the new deployed address.
 
 ### 5. Run the Frontend
 

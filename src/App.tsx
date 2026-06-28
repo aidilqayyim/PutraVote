@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Shield, Zap } from 'lucide-react';
 import WalletConnector from './components/WalletConnector';
 import VotingPanel from './components/VotingPanel';
