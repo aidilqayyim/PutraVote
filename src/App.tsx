@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Shield, Zap } from 'lucide-react';
+import { ShieldCheck } from 'lucide-react';
 import WalletConnector from './components/WalletConnector';
 import VotingPanel from './components/VotingPanel';
 
@@ -8,49 +8,76 @@ const App = () => {
   const [walletAddress, setWalletAddress] = useState('');
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 text-white">
-      {/* Animated background elements */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl animate-pulse delay-1000"></div>
+    <div className="relative min-h-screen overflow-hidden text-slate-900">
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="ambient-orb ambient-orb-left" />
+        <div className="ambient-orb ambient-orb-right" />
+        <div className="ambient-grid absolute inset-0 opacity-40" />
       </div>
 
-      <div className="relative z-10 container mx-auto px-4 py-8">
-        <header className="text-center mb-12">
-          <div className="flex items-center justify-center mb-4">
-            <Shield className="w-12 h-12 text-blue-400 mr-3" />
-            <h1 className="text-5xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
-              BlockVote
-            </h1>
+      <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-7xl flex-col px-4 py-4 sm:px-6 lg:px-8 lg:py-6">
+        <header className="slim-bar flex items-center justify-between gap-4 rounded-[22px] px-4 py-3 sm:px-5">
+          <div className="flex items-center gap-3">
+            <div className="flex h-20 w-20 items-center justify-center rounded-2xl border border-blue-200 bg-white text-blue-600 shadow-[0_0_20px_rgba(37,99,235,0.08)]">
+              <ShieldCheck className="h-10 w-10 " />
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <h1 className="text-[24px] font-bold tracking-tight text-white sm:text-[60px]">PutraVote</h1>
+              </div>
+              <p className="text-xl text-white">Wilayah Persekutuan Putrajaya</p>
+            </div>
           </div>
-          <p className="text-xl text-gray-300">Decentralized Voting Platform</p>
-          <div className="flex items-center justify-center mt-2 text-green-400">
-            <Zap className="w-4 h-4 mr-1" />
-            <span className="text-sm">Powered by Ethereum Blockchain</span>
+
+          <div className="hidden items-center gap-2 sm:flex">
           </div>
         </header>
 
-        <WalletConnector
-          isConnected={isConnected}
-          walletAddress={walletAddress}
-          onConnect={(address) => {
-            setIsConnected(true);
-            setWalletAddress(address);
-          }}
-          onDisconnect={() => {
-            setIsConnected(false);
-            setWalletAddress('');
-          }}
-        />
+        <main className="mt-6 space-y-6">
+          <WalletConnector
+            isConnected={isConnected}
+            walletAddress={walletAddress}
+            onConnect={(address) => {
+              setIsConnected(true);
+              setWalletAddress(address);
+            }}
+            onDisconnect={() => {
+              setIsConnected(false);
+              setWalletAddress('');
+            }}
+          />
 
+          {isConnected ? (
+            <VotingPanel />
+          ) : (
+            <div className="glass-panel rounded-[28px] p-6 text-center shadow-[0_24px_90px_rgba(15,23,42,0.08)]">
+              <p className="text-sm font-semibold uppercase tracking-[0.35em] text-blue-600">Connect wallet</p>
+              <h3 className="mt-3 text-2xl font-semibold text-slate-900">Start voting.</h3>
+            </div>
+          )}
 
-        {isConnected && <VotingPanel />}
-        
-        <footer className="text-center mt-16 pt-8 border-t border-gray-800">
-          <p className="text-gray-400">
-            Powered by Ethereum • Built with React & Ethers.js
-          </p>
-        </footer>
+          <section className="glass-panel rounded-[28px] p-5 shadow-[0_24px_90px_rgba(15,23,42,0.08)] sm:p-6">
+            <p className="text-xs font-semibold uppercase tracking-[0.35em] text-red-600">How to vote</p>
+            <div className="mt-4 grid gap-3 md:grid-cols-4">
+              <div className="rounded-2xl bg-white px-4 py-4">
+                <p className="text-sm font-semibold text-slate-900">1. Connect wallet</p>
+                <p className="mt-1 text-sm text-slate-600">Open MetaMask.</p>
+              </div>
+              <div className="rounded-2xl bg-blue-50 px-4 py-4">
+                <p className="text-sm font-semibold text-slate-900">2. Choose candidate</p>
+                <p className="mt-1 text-sm text-slate-600">Pick one name.</p>
+              </div>
+              <div className="rounded-2xl bg-yellow-50 px-4 py-4">
+                <p className="text-sm font-semibold text-slate-900">3. Submit vote</p>
+                <p className="mt-1 text-sm text-slate-600">Confirm once.</p>
+              </div>
+              <div className="rounded-2xl bg-red-50 px-4 py-4">
+                <p className="text-sm font-semibold text-slate-900">4. View results</p>
+                <p className="mt-1 text-sm text-slate-600">See live totals.</p>
+              </div>
+            </div>
+          </section>
+        </main>
       </div>
     </div>
   );

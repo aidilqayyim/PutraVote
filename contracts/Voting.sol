@@ -24,10 +24,10 @@ contract Voting {
         candidates.push(
             Candidate({
                 id: 1,
-                name: "Marwah Rizqy",
-                party: "Quebec Liberal Party",
-                imageURL: "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcS7hKYaIpYFlXU1L9ckLAv1DAHc6ZftV6e-ZrmJjZJgh11-vgxr7qOgzXC_D7NxkAhiynUMtIYCIQ0Uy0I35sZyuw",
-                slogan: "Unis pour l'education",
+                name: "Muhammad Iqbal",
+                party: "PEMUDA",
+                imageURL: "/muhammadiqbal.png",
+                slogan: "Kita Bersama",
                 platform: platform1,
                 voteCount: 0
             })
@@ -41,10 +41,10 @@ contract Voting {
         candidates.push(
             Candidate({
                 id: 2,
-                name: "Gabriel Nadeau-Dubois",
-                party: "Quebec solidaire",
-                imageURL: "https://www.ccmm.ca/~/media/Images/Activites/Evenements/A-la-une/Gabriel-Nadeau-Dubois/GND_1160x771.jpg",
-                slogan: "Justice sociale maintenant",
+                name: "Nur Dayana",
+                party: "PEMANIS",
+                imageURL: "/nurdayana.png",
+                slogan: "Undilah Dayana",
                 platform: platform2,
                 voteCount: 0
             })
